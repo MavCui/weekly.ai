@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "zhipu-web-search": {
+      "type": "sse",
+      "url": "https://open.bigmodel.cn/api/mcp/web_search/sse?Authorization=REMOVED_ZHIPU_API_KEY"
+    }
+  }
+}
