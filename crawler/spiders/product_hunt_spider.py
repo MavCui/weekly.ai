@@ -3,6 +3,7 @@ ProductHunt AI 产品爬虫
 使用多种策略获取 ProductHunt 上热门的 AI 产品
 """
 
+import os
 import time
 import random
 from datetime import datetime, timedelta, timezone
@@ -17,9 +18,9 @@ class ProductHuntSpider(BaseSpider):
     
     BASE_URL = "https://www.producthunt.com"
     
-    # 备用 API 端点 (公开的嵌入式数据)
+    # 可选的 Algolia 搜索；未设置密钥时跳过，只用 RSS
     ALGOLIA_APP_ID = "0H4SMABBSG"
-    ALGOLIA_API_KEY = "REMOVED_ALGOLIA_API_KEY"
+    ALGOLIA_API_KEY = os.getenv("PRODUCTHUNT_ALGOLIA_API_KEY", "")
     ALGOLIA_URL = "https://0h4smabbsg-dsn.algolia.net/1/indexes/Post_production/query"
     
     def __init__(self):
@@ -79,6 +80,9 @@ class ProductHuntSpider(BaseSpider):
     def _fetch_via_algolia(self, days_back: int = 7) -> List[Dict[str, Any]]:
         """通过 Algolia 搜索 API 获取数据"""
         products = []
+        if not self.ALGOLIA_API_KEY:
+            print("    - 未设置 PRODUCTHUNT_ALGOLIA_API_KEY，跳过")
+            return products
         since_ts = int((datetime.utcnow() - timedelta(days=days_back)).timestamp())
         
         search_queries = [
