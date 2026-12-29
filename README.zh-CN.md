@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./docs/images/readme-cover-zh.webp" alt="WeeklyAI：报纸卷成的望远镜" width="100%">
+</p>
+
 # WeeklyAI
 
 **每周五分钟，看完全球值得关注的 AI 新产品。**

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./docs/images/readme-cover.webp" alt="WeeklyAI: a telescope made from a rolled newspaper" width="100%">
+</p>
+
 # WeeklyAI
 
 **Five minutes a week to catch up on new AI products worldwide.**
