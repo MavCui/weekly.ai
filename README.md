@@ -4,36 +4,34 @@
 
 # WeeklyAI
 
-**Five minutes a week to catch up on new AI products worldwide.**
+**An AI product desk that reads the world every week and says why each launch matters.**
 
-[Live site](https://weekly-ai-hub.vercel.app) · [Deployment guide](DEPLOY.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md)
+[Read it live](https://weekly-ai-hub.vercel.app) · [Deployment guide](DEPLOY.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](frontend-next/)
-[![Flask](https://img.shields.io/badge/Flask-3.0-333?style=flat-square&logo=flask)](backend/)
-[![License: Noncommercial](https://img.shields.io/badge/License-Noncommercial-orange?style=flat-square)](LICENSE)
+Most launch lists tell you what shipped. WeeklyAI works more like a newsroom: it searches six beats, extracts products, scores each one against a written rubric, and files the reason next to the score.
 
-![WeeklyAI list of high-scoring products](docs/images/dark-horses.png)
+<p align="center">
+  <img src="docs/images/figure-front-page.svg" alt="A newspaper front page. Lead story: Temporal raises a $300M Series D. A chart shows 463 products by score: 79 fives, 153 fours, 167 threes, 59 twos and 5 ones." width="100%">
+</p>
 
-WeeklyAI searches six areas for new AI products, scores each one, and writes down why it matters. Perplexity Sonar handles the global search; Zhipu GLM covers China in Chinese.
+<sub>Everything on this page comes from the repository's own data files. Stories as recorded there: Temporal ([SiliconANGLE](https://siliconangle.com/2026/02/17/ai-agent-reliability-startup-temporal-raises-300m-funding/)), Fundamental ([TechCrunch](https://techcrunch.com/2026/02/17/here-are-the-17-us-based-ai-companies-that-have-raised-100m-or-more-in-2026/)), Harmattan AI ([TechCrunch](https://techcrunch.com/2026/01/31/meet-the-new-european-unicorns-of-2026/)), Apptronik ([machinelearn.com](http://www.machinelearn.com/2026/02/machinelearncom-apptronik-raises-520m.html)).</sub>
 
-> The public site shows a snapshot last updated in February 2026. Search there is currently unavailable; run the project locally to use it.
+> The live site shows the February 2026 snapshot, and its search is currently unavailable. Run the project locally to search.
 
-## How It Works
+## How a story gets in
 
-```mermaid
-flowchart LR
-    P[Perplexity Sonar<br/>global] --> X[Extract products]
-    G[Zhipu GLM<br/>China] --> X
-    X --> S[Score 1 to 5<br/>and explain why]
-    S --> V[Validate and deduplicate]
-    V --> D[(MongoDB or JSON)]
-    D --> A[Flask API]
-    A --> W[Next.js site<br/>and AI chat]
-```
+1. **Assign.** Perplexity Sonar covers the world. Zhipu GLM searches China in Chinese, because English queries miss much of that market.
+2. **Extract.** Search results become structured product records with a source link.
+3. **Score.** The model applies the rubric and must write down why the product matters.
+4. **Check.** Records are validated and deduplicated before they are saved to MongoDB or plain JSON.
+5. **Publish.** A Flask API serves the weekly list to a Next.js site, with product pages, search and a chat assistant.
 
-**Coverage.** United States, China, Europe, Japan and Korea, Southeast Asia, plus a separate track for AI hardware.
+![The WeeklyAI high-score list](docs/images/dark-horses.png)
 
-**Scoring.** The model follows a written rubric based on funding, founders, category and traction:
+## The rubric
+
+Funding, founders, category and traction all count. A score is a reading priority, not investment advice.
+
 
 | Score | Meaning | Example signal |
 |---:|---|---|
